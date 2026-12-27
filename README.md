@@ -149,6 +149,8 @@ pnpm exec playwright install chromium firefox webkit
 pnpm test
 ```
 
+`pnpm test` runs every test in Chromium, Firefox and WebKit. CI runs only `pnpm test:essential`: the tests of `createPatch` and `applyPatches`, in a simulated DOM. Run `pnpm test` before a release.
+
 `pnpm demo` serves the demo page.
 
 ## License
