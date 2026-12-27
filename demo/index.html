@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>textmend demo</title>
+    <meta
+      name="description"
+      content="Edit a text on a sample page, change the page under it, and see where the edit lands."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <h1>textmend</h1>
+        <p>Saves a text edit as JSON and puts it back on the right text after a reload.</p>
+      </div>
+      <a href="https://github.com/roelmagdaleno/textmend">GitHub</a>
+    </header>
+
+    <main>
+      <section class="proof" aria-labelledby="proof-title">
+        <h2 id="proof-title">Sample page</h2>
+        <p class="hint">Click any text to edit it. Applied edits show in red.</p>
+        <div class="sheet"><div id="sample"></div></div>
+      </section>
+
+      <div class="desk">
+        <section aria-labelledby="edit-title">
+          <h2 id="edit-title"><span class="step">1</span> Edit a text</h2>
+          <form id="editor">
+            <label for="text">Text</label>
+            <select id="text"></select>
+            <label for="new-text">New text</label>
+            <input id="new-text" type="text" autocomplete="off" aria-describedby="new-text-hint" />
+            <p class="hint" id="new-text-hint">Leave it empty to delete the text.</p>
+            <div class="actions">
+              <button type="submit" class="is-primary">Save edit</button>
+              <button type="submit" id="save-second" name="mode" value="second" hidden>
+                Save as a second patch
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section aria-labelledby="source-title">
+          <h2 id="source-title"><span class="step">2</span> Change the page’s source</h2>
+          <p class="hint">Do what a developer or a deploy might do before the next visit. Save an edit first.</p>
+          <form id="source">
+            <label for="target">Edited text</label>
+            <select id="target"></select>
+            <div class="actions">
+              <button type="submit" value="move">Move its paragraph</button>
+              <button type="submit" value="duplicate">Duplicate it</button>
+              <button type="submit" value="adopt">Put the edit in the source</button>
+              <button type="submit" value="remove">Remove it</button>
+            </div>
+          </form>
+        </section>
+
+        <section aria-labelledby="reload-title">
+          <h2 id="reload-title"><span class="step">3</span> Reload</h2>
+          <div class="actions">
+            <button type="button" id="reload" class="is-primary">Reload the sample page</button>
+            <button type="button" id="reset">Reset everything</button>
+          </div>
+          <p id="announcement" role="status"></p>
+          <p id="unsaved" role="alert" hidden>
+            Your patches couldn’t be stored, so they won’t survive a real reload.
+          </p>
+        </section>
+      </div>
+
+      <section class="patches" aria-labelledby="patches-title">
+        <h2 id="patches-title">Saved patches</h2>
+        <p class="hint" id="no-patches">None yet. Save an edit to see its JSON here.</p>
+        <ul id="patches"></ul>
+      </section>
+    </main>
+
+    <template id="sample-source">
+      <h3 class="ferry-title">Harbour ferry</h3>
+      <div class="ferry-boats">
+        <p class="ferry-lead">Boats leave every hour from pier 4. <a href="#timetable">See the timetable</a></p>
+        <p class="ferry-bikes">Bikes travel free on the lower deck.</p>
+      </div>
+      <div class="ferry-tickets">
+        <p class="ferry-pay">Buy your ticket on board. We take <strong>cards only</strong> this season.</p>
+      </div>
+    </template>
+
+    <template id="patch-item">
+      <li class="patch">
+        <div class="patch-result">
+          <strong class="patch-status"></strong>
+          <span class="patch-reason"></span>
+        </div>
+        <p class="patch-edit"><del></del> <ins></ins></p>
+        <pre><code></code></pre>
+        <div class="patch-controls">
+          <label><input type="checkbox" /> Skip this patch</label>
+          <button type="button">Delete</button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>

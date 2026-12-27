@@ -1,0 +1,298 @@
+/*
+ * A proof on the desk: the sample page is the sheet between crop marks, blue marks what the
+ * visitor touched and red is the correction.
+ */
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#e4eaed, #10181e);
+  --sheet: light-dark(#fff, #1a252d);
+  --ink: light-dark(#15222b, #e3ebef);
+  --ink-soft: light-dark(#4c5d68, #9fb1bc);
+  --rule: light-dark(#a9b8c1, #42545f);
+  --field-edge: light-dark(#6b7f8b, #78909d);
+  --blue: light-dark(#0b6285, #6fc7ea);
+  --blue-wash: light-dark(#cdeaf6, #17455a);
+  --red: light-dark(#b3261e, #ff9a8c);
+  --on-blue: light-dark(#fff, #0b1a22);
+  --sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  accent-color: var(--blue);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--desk);
+  color: var(--ink);
+  font: 1rem / 1.5 var(--sans);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.0625rem;
+}
+
+a {
+  color: var(--blue);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.masthead {
+  display: flex;
+  gap: 1.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+main {
+  display: grid;
+  gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+
+  @media (min-width: 52rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  }
+}
+
+/* The sheet, with a crop mark at each corner. */
+.sheet {
+  --mark: linear-gradient(var(--ink-soft) 0 0);
+  margin-block-start: 0.75rem;
+  padding: 1.5rem;
+  background:
+    var(--mark) 1.5rem 0 / 1px 1rem,
+    var(--mark) 0 1.5rem / 1rem 1px,
+    var(--mark) calc(100% - 1.5rem) 0 / 1px 1rem,
+    var(--mark) 100% 1.5rem / 1rem 1px,
+    var(--mark) 1.5rem 100% / 1px 1rem,
+    var(--mark) 0 calc(100% - 1.5rem) / 1rem 1px,
+    var(--mark) calc(100% - 1.5rem) 100% / 1px 1rem,
+    var(--mark) 100% calc(100% - 1.5rem) / 1rem 1px;
+  background-repeat: no-repeat;
+}
+
+#sample {
+  min-height: 19rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--sheet);
+  font: 1.1875rem / 1.6 var(--serif);
+  overflow-wrap: anywhere;
+
+  & :is(h3, p) {
+    margin: 0 0 1rem;
+  }
+
+  & h3 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  & :is(h3, p, a, strong):hover {
+    cursor: pointer;
+  }
+}
+
+::highlight(patched) {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+::highlight(picked) {
+  background-color: var(--blue-wash);
+}
+
+.desk {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.step {
+  display: inline-block;
+  min-width: 1.25rem;
+  color: var(--blue);
+}
+
+form {
+  display: grid;
+  gap: 0.375rem;
+  margin-block-start: 0.75rem;
+}
+
+label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+select + label {
+  margin-block-start: 0.5rem;
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--field-edge);
+  border-radius: 3px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.5rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--field-edge);
+  border-radius: 3px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  &.is-primary {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: var(--on-blue);
+    font-weight: 600;
+  }
+
+  &.is-primary:hover {
+    background: color-mix(in oklab, var(--blue) 85%, var(--ink));
+    color: var(--on-blue);
+  }
+
+  &:disabled {
+    border-color: var(--rule);
+    color: var(--ink-soft);
+    cursor: not-allowed;
+  }
+}
+
+#announcement {
+  min-height: 3rem;
+  margin-block-start: 0.75rem;
+}
+
+.patches {
+  grid-column: 1 / -1;
+}
+
+#patches {
+  display: grid;
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.patch {
+  display: grid;
+  gap: 0.75rem 2rem;
+  padding: 1.25rem;
+  background: var(--sheet);
+
+  @media (min-width: 52rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+  }
+
+  & pre {
+    margin: 0;
+    padding: 0.875rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--desk);
+    font: 0.8125rem / 1.6 var(--mono);
+
+    @media (min-width: 52rem) {
+      grid-row: 1 / -1;
+      grid-column: 2;
+    }
+  }
+
+  & del {
+    color: var(--ink-soft);
+  }
+
+  & ins {
+    color: var(--red);
+    text-decoration: none;
+  }
+}
+
+.patch-status {
+  display: block;
+  font-size: 1.1875rem;
+
+  .patch:is([data-result="applied"], [data-result="already-applied"]) & {
+    color: var(--blue);
+  }
+
+  .patch:is([data-result="not-found"], [data-result="ambiguous"], [data-result="conflict"]) & {
+    color: var(--red);
+  }
+}
+
+.patch-edit {
+  font: 1.0625rem / 1.5 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.patch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+
+  & label {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 400;
+  }
+
+  & input {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
