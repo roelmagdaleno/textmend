@@ -1,5 +1,5 @@
 {
-  "name": "textmend",
+  "name": "@roelmagdaleno/textmend",
   "version": "1.0.0",
   "description": "Save a text edit on a web page as JSON, and put it back on the right text node after a reload.",
   "keywords": [
@@ -21,6 +21,9 @@
   },
   "type": "module",
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

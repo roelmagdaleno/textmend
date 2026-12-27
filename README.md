@@ -17,7 +17,7 @@ textmend saves the original text, a selector and the paragraph around it. When i
 ## Install
 
 ```bash
-npm install textmend
+npm install @roelmagdaleno/textmend
 ```
 
 It is ESM only and needs a browser with ES2023: current Chrome, Firefox or Safari.
@@ -25,7 +25,7 @@ It is ESM only and needs a browser with ES2023: current Chrome, Firefox or Safar
 ## Use
 
 ```js
-import { applyPatches, createPatch } from 'textmend';
+import { applyPatches, createPatch } from '@roelmagdaleno/textmend';
 
 // Describe the edit. This doesn't change the page.
 const textNode = document.querySelector('#hero a').firstChild;
